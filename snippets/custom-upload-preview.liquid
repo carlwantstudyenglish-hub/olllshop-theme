@@ -1,0 +1,38 @@
+<!-- 上传图片按钮 -->
+<label for="upload-image">上传您的图片：</label>
+<input type="file" id="upload-image" accept="image/*">
+
+<!-- 浮窗实时预览 -->
+<div id="preview-window" style="position:fixed; top:20px; right:20px; width:200px; height:200px; border:1px solid #ddd; background:#fff; overflow:hidden; z-index:9999; display:none;">
+<img 
+  id="preview-img"
+  src="{{ product.featured_image | image_url: width: 200, height: 200 }}" 
+  width="200"
+  height="200"
+  alt="{{ product.title }}"
+  style="object-fit:contain;"
+/>
+
+
+</div>
+
+<!-- 隐藏字段（提交订单用） -->
+<input type="hidden" name="properties[Uploaded Image]" id="uploaded-image-url">
+
+<script>
+document.getElementById("upload-image").addEventListener("change", function(e){
+    const file = e.target.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(ev){
+            // 显示浮窗
+            document.getElementById("preview-window").style.display = "block";
+            // 设置预览图
+            document.getElementById("preview-img").src = ev.target.result;
+            // 保存到隐藏字段（一起提交到购物车）
+            document.getElementById("uploaded-image-url").value = ev.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+});
+</script>
